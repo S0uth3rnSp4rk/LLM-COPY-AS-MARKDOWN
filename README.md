@@ -1,5 +1,7 @@
 # LLM Copy as Markdown
 
+> 🌐 **Languages**: [English](README.md) · [简体中文](README.zh-CN.md)
+
 A Chrome extension that lets you **select any portion of an LLM's response and copy it as Markdown** — with bold, italic, links, code blocks, and math preserved.
 
 > Full-message copy is something every LLM site already supports. This extension's
@@ -7,6 +9,7 @@ A Chrome extension that lets you **select any portion of an LLM's response and c
 
 ![version](https://img.shields.io/badge/version-0.1.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
+![platform](https://img.shields.io/badge/platform-Chrome-yellow)
 
 ## Supported sites (v0.1)
 
@@ -86,8 +89,9 @@ LLM-copy-as-markdown/
 ├── test/
 │   └── converter.test.mjs     jsdom-based unit tests
 ├── test-fixtures.html         Manual browser fixtures
+├── README.md                  English (this file)
+├── README.zh-CN.md            简体中文
 ├── icons/                     (TODO — extension currently uses default Chrome icon)
-├── README.md
 ├── CHANGELOG.md
 ├── LICENSE                    MIT
 └── package.json
@@ -130,3 +134,7 @@ and code-language hooks are tuned.
 - [ ] Icon set (currently uses Chrome's default extension icon)
 - [ ] Settings page (per-site toggles, write HTML on/off)
 - [ ] Firefox port (manifest.json v3 works as-is in Firefox 109+)
+
+## License
+
+MIT © 2026 S0uth3rnSp4rk
