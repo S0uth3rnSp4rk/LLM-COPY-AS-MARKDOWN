@@ -1,0 +1,62 @@
+<!--
+  Manual test fixtures for lib/converter.js.
+  Open this page in a browser, select the indicated text, and press Ctrl+C.
+  The clipboard should contain the expected Markdown in each case.
+
+  Case 1: Partial bold
+    <p>He<strong>llo [world]</strong>  → "**world**"
+
+  Case 2: Mid-bold partial
+    <p><strong>he[llo wo]rld</strong>  → "**llo wo**"
+
+  Case 3: Cross-boundary with link
+    See [foo](https://a.b) ba|r
+  -->
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>converter fixtures</title></head>
+<body>
+  <article>
+    <h1>Test fixtures</h1>
+
+    <h2>Case 1: partial selection from start of a bold span</h2>
+    <p>He<strong>llo world</strong></p>
+    <p><em>Expected after Ctrl+C: <code>hello world</code> (plain) / <code>**llo world**</code> with selection starting at "llo world"</em></p>
+
+    <h2>Case 2: mid-bold partial</h2>
+    <p><strong>hello world</strong></p>
+    <p><em>Expected: <code>**llo wo**</code> when selecting "llo wo"</em></p>
+
+    <h2>Case 3: nested strong/em</h2>
+    <p><strong>hello <em>world</em> end</strong></p>
+    <p><em>Expected: <code>***wor***</code> for "wor"</em></p>
+
+    <h2>Case 4: code block</h2>
+    <pre><code class="language-python">def f():
+    return 1
+</code></pre>
+    <p><em>Expected: <code>```python\ndef f():\n    return 1\n```</code></em></p>
+
+    <h2>Case 5: inline code</h2>
+    <p>Use the <code>copy()</code> API.</p>
+    <p><em>Expected: <code>Use the `copy()` API.</code></em></p>
+
+    <h2>Case 6: link</h2>
+    <p>Visit <a href="https://example.com">Example</a> now.</p>
+    <p><em>Expected: <code>Visit [Example](https://example.com) now.</code></em></p>
+
+    <h2>Case 7: list</h2>
+    <ul>
+      <li>alpha</li>
+      <li>beta</li>
+      <li>gamma</li>
+    </ul>
+    <p><em>Expected: three lines starting with "- "</em></p>
+
+    <h2>Case 8: math (katex)</h2>
+    <p>Inline: <span class="katex"><math><semantics><annotation encoding="application/x-tex">E=mc^2</annotation></semantics></math></span></p>
+    <p><em>Expected: <code>$E=mc^2$</code></em></p>
+  </article>
+</body>
+</html>
